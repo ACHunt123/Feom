@@ -195,9 +195,14 @@ class Setup:
             raise ValueError(f"Unknown mode '{mode}'. Use '0th' or 'all'.")
         self._ADOs_loaded=True
 
-    def read_final_ADOs(self):
+    def read_final_ADOs(self,include_rho_s=False):
+        ''' Reads final ADOs.
+        For system ADOs, hit the switch'''
         ADOs=read_Zvec(f"{self.tmp_folder}/Fortrho.oup")
-        return ADOs
+        if not include_rho_s:
+            return ADOs
+        else:
+            return ADOs,np.reshape(ADOs[:self.pot.ns**2],[self.pot.ns,self.pot.ns])
 
 
     def generate_input_files(self,tmp_folder='tmp'):

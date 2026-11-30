@@ -26,7 +26,7 @@ Installing via `pip` utilizes the `meson` build system to automatically compile 
 
 ```bash
 # Clone the repository
-git clone [https://github.com/yourusername/Feom.git](https://github.com/yourusername/Feom.git)
+git clone [https://github.com/ACHunt123/Feom.git](https://github.com/ACHunt123/Feom.git)
 cd Feom
 
 # Install the package and compile the backend
@@ -79,23 +79,17 @@ Then, simply execute the binary:
 
 ```text
 Feom/
-├── pyproject.toml              # Meson build configuration
-├── meson.build                 # Build instructions for Fortran sources
-├── src/
-│   ├── hierarchy...                 # Python 
-│   ├── initialize...                # Python 
-│   └── fort/                   # Core Fortran source files
-│       ├── Makefile            # Manual compilation script
-│       ├── main.F90            # Main propagation loop and I/O handling
-│       ├── integrator.F90      # RK4 and Short Iterative Arnoldi logic
-│       ├── gradient.F90        # HEOM gradient calculations
-│       ├── complex_sparse_linalg.F90 # Custom CSR matrix operations
-│       ├── input_output.F90    # File reading/writing routines
-│       ├── utils.F90           # Math utilities (inner products, norms, SVD)
-│       └── shared_data.F90     # Global state variables
-└── examples/                   # Some example scripts
-└── benchmark/                  # Some bencharking scripts
-└── notes/                  # Some old notes
+├── benchmark/                      # Accuracy and memory profiling suites
+├── examples/                       # Example calculation workflows
+├── notes/                          # Theoretical derivations and notes
+└── src/
+    ├── bosons/                     # Bosonic HEOM Python frontend
+    │   ├── hierarchy/              # Hierarchy space & truncation generation
+    │   └── initialize/             # Bosonic Liouvillian & initial state builders
+    ├── fermions/                   # Fermionic HEOM Python frontend
+    │   ├── hierarchy/              # Fermionic hierarchy construction
+    │   └── initialize/             # Fermionic Liouvillian & initial state builders
+    └── fort/                       # Core Fortran propagation engine
 ```
 
 ---
